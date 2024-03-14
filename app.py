@@ -82,10 +82,10 @@ elif menu_name == "Sélectionner données client":
     st.subheader(" Éventuelle statut du client ")
 
     if y_pred == 1:
-        st.warning(" Client sur le point de départ ", icon="⚠️")
+        st.warning('Client sur le point de partir', icon="⚠️")
         
     else:
-        st.success(" Client satisfait ", icon="✅")
+        st.success('Client satisfait', icon="✅")
         
 
 else:
