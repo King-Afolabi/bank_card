@@ -24,7 +24,10 @@ st.title("Service de carte de crédit")
 
 st.write("""
 ## Application de prédiction service carte de crédit
-Cette application anticipe les susceptibles résiliation de la carte de crédit
+Cette application permet, avec les données (Nombre total de transactions (12 derniers mois), Solde renouvelable total, Montant total de la transaction (12 derniers mois), 
+Nombre total de produits détenus, Changement du nombre de transactions, Changement du montant de la transaction, Âge du client en années) d'un client de la banque, 
+de prédire une éventuelle résiliation du service de carte de crédit auquel il avait souscrit. 
+Cette prédiction permettra à la banque de préparer une offre pour éviter son départ.
 """)
 st.sidebar.header("Menu")
 menu_name = st.sidebar.selectbox("", ("Accueil", "Importer données client", "Importer un DataSet"))
