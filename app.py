@@ -83,6 +83,7 @@ elif menu_name == "Sélectionner données client":
 
     if y_pred == 1:
         st.write(" Client sur le point de départ :warning:" )
+        st.warning('This is a warning', icon="⚠️")
         
     else:
         st.write(" Client satisfait :white_check_mark:" )
