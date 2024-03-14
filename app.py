@@ -24,10 +24,9 @@ st.title("Service de carte de crédit")
 
 st.write("""
 ## Application de prédiction service carte de crédit
-Cette application permet, avec les données (Nombre total de transactions (12 derniers mois), Solde renouvelable total, Montant total de la transaction (12 derniers mois), 
-Nombre total de produits détenus, Changement du nombre de transactions, Changement du montant de la transaction, Âge du client en années) d'un client de la banque, 
+Cette application permet, avec les données (Nombre total de transactions, Solde renouvelable total, Montant total de la transaction,..., Âge du client) d'un client de la banque, 
 de prédire une éventuelle résiliation du service de carte de crédit auquel il avait souscrit. 
-Cette prédiction permettra à la banque de préparer une offre pour éviter son départ.
+### Cette prédiction permettra à la banque de préparer une offre pour éviter son départ.
 """)
 st.sidebar.header("Menu")
 menu_name = st.sidebar.selectbox("", ("Accueil", "Sélectionner données client", "Importer un DataSet"))
@@ -42,9 +41,11 @@ card = data_card_3[['Total_Trans_Ct',
                     'Attrition_Flag']]
 
 if menu_name == "Accueil":
-    st.write('''## Bienvenue dans notre service
+    st.write(''' # Accueil
+    ## Bienvenue dans notre service de prédiction
      Vous pouvez choisir une tâche dans le MENU''')
 elif menu_name == "Sélectionner données client":
+    st.write(''' # Sélectionner données client ''')
     st.sidebar.header("Ajuster les informations sur le client")
 
     def user_input():
@@ -77,17 +78,18 @@ elif menu_name == "Sélectionner données client":
 
     y_pred = model.predict(df)
 
-    st.subheader("Prédiction à partir des données du client")
-    st.subheader("Éventuelle statut du client ")
+    st.subheader(" Prédiction à partir des données du client ")
+    st.subheader(" Éventuelle statut du client ")
 
     if y_pred == 1:
-        st.warning('Client sur le point de départ', icon="⚠️")
+        st.warning(" Client sur le point de départ ", icon="⚠️")
         
     else:
-        st.success('Client satisfait', icon="✅")
+        st.success(" Client satisfait ", icon="✅")
         
 
 else:
+    st.write(''' # Importer un DataSet ''')
     st.write(" Dans cette section nous disposons déjà d'une base de données. Il suffit juste de faire varier le nombre de client dont on veut voir les statuts. Cette sélection est aléatoire neanmoins vous pouvez faire varier la pioche.")
     st.sidebar.header("Choisir le nombre de client ")
     nbre_client = st.sidebar.slider('Ajuster le nombre de client', 1, 200, 10)
