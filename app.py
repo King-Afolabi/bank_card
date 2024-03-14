@@ -82,10 +82,10 @@ elif menu_name == "Sélectionner données client":
     st.subheader(" Éventuelle statut du client ")
 
     if y_pred == 1:
-        st.write(" Client sur le point de départ ")
+        st.write(" Client sur le point de départ :warning:" )
         
     else:
-        st.write(" Client satisfait ")
+        st.write(" Client satisfait :white_check_mark:" )
         
 
 else:
