@@ -30,7 +30,7 @@ de prédire une éventuelle résiliation du service de carte de crédit auquel i
 Cette prédiction permettra à la banque de préparer une offre pour éviter son départ.
 """)
 st.sidebar.header("Menu")
-menu_name = st.sidebar.selectbox("", ("Accueil", "Importer données client", "Importer un DataSet"))
+menu_name = st.sidebar.selectbox("", ("Accueil", "Sélectionner données client", "Importer un DataSet"))
 
 card = data_card_3[['Total_Trans_Ct',
                     'Total_Revolving_Bal',
@@ -44,7 +44,7 @@ card = data_card_3[['Total_Trans_Ct',
 if menu_name == "Accueil":
     st.write('''## Bienvenue dans notre service
      Vous pouvez choisir une tâche dans le MENU''')
-elif menu_name == "Importer données client":
+elif menu_name == "Sélectionner données client":
     st.sidebar.header("Ajuster les informations sur le client")
 
     def user_input():
@@ -77,15 +77,19 @@ elif menu_name == "Importer données client":
 
     y_pred = model.predict(df)
 
-    st.subheader("Décision du client ")
+    st.subheader("Prédiction à partir des données du client")
+    st.subheader("Éventuelle statut du client ")
 
     if y_pred == 1:
-        st.write("!!! Attention !!! Le client est sur le point de départ")
+        st.warning('Client sur le point de départ', icon="⚠️")
+        
     else:
-        st.write("Un client satisfait n'a pas envie d'ailleurs")
+        st.success('Client satisfait', icon="✅")
+        
 
 else:
-    st.write('')
+    st.write('Dans cette section nous disposons déjà d'une base de données. Il suffit juste de faire varier le nombre de client dont on veut voir 
+    les statuts. Cette sélection est aléatoire neanmoins vous pouvez faire varier la pioche.')
     st.sidebar.header("Choisir le nombre de client ")
     nbre_client = st.sidebar.slider('Ajuster le nombre de client', 1, 200, 10)
     var_select = st.sidebar.slider('Varier la pioche (random_state)', 0, 1234, 0)
