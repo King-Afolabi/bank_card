@@ -88,8 +88,8 @@ elif menu_name == "Sélectionner données client":
         
 
 else:
-    st.write('Dans cette section nous disposons déjà d'une base de données. Il suffit juste de faire varier le nombre de client dont on veut voir 
-    les statuts. Cette sélection est aléatoire neanmoins vous pouvez faire varier la pioche.')
+    st.write("Dans cette section nous disposons déjà d'une base de données. Il suffit juste de faire varier le nombre de client dont on veut voir 
+    les statuts. Cette sélection est aléatoire neanmoins vous pouvez faire varier la pioche.")
     st.sidebar.header("Choisir le nombre de client ")
     nbre_client = st.sidebar.slider('Ajuster le nombre de client', 1, 200, 10)
     var_select = st.sidebar.slider('Varier la pioche (random_state)', 0, 1234, 0)
