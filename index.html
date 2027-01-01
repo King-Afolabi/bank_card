@@ -7,8 +7,38 @@
   <meta name="description" content="Application Streamlit de prédiction de résiliation de carte de crédit (forêt aléatoire, jeu de données BankChurners), exécutée entièrement dans le navigateur.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💳</text></svg>">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.css">
+  <style>
+    #splash { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 24px;
+      background: radial-gradient(120% 140% at 100% 0%, #1e3a8a 0%, #0b1220 60%); color: #e8eef7;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif; transition: opacity .4s; }
+    #splash.off { opacity: 0; pointer-events: none; }
+    #splash .box { max-width: 560px; }
+    #splash code { font: 600 13px ui-monospace, SFMono-Regular, Menlo, monospace; color: #7dd3fc; }
+    #splash h1 { font-size: clamp(26px, 5vw, 36px); margin: 10px 0 12px; line-height: 1.15; }
+    #splash p { color: #b6c3d6; margin: 0 0 22px; line-height: 1.55; }
+    #splash ol { list-style: none; padding: 0; margin: 0; font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; color: #94a3b8; }
+    #splash li { padding: 4px 0; } #splash li.on { color: #e8eef7; } #splash li.ok { color: #86efac; }
+    #splash li::before { content: "○  "; } #splash li.on::before { content: "◌  "; } #splash li.ok::before { content: "✓  "; }
+    #splash .bar { height: 3px; background: rgba(255,255,255,.12); border-radius: 3px; margin-top: 20px; overflow: hidden; }
+    #splash .bar i { display: block; height: 100%; width: 30%; background: #38bdf8; border-radius: 3px; animation: glisse 1.4s ease-in-out infinite; }
+    @keyframes glisse { 0% { transform: translateX(-100%); } 100% { transform: translateX(340%); } }
+    @media (prefers-reduced-motion: reduce) { #splash .bar i { animation: none; width: 100%; opacity: .5; } }
+  </style>
 </head>
 <body>
+  <div id="splash" role="status" aria-live="polite">
+    <div class="box">
+      <code>// projet data science · Afolabi Abubacar</code>
+      <h1>Qui va résilier sa carte de crédit ?</h1>
+      <p>L'application tourne entièrement dans votre navigateur : Python s'y installe, puis le modèle s'entraîne sur 10&#8239;127 clients. Comptez une quinzaine de secondes au premier chargement.</p>
+      <ol>
+        <li class="on" data-etape="0">Chargement de Python dans le navigateur</li>
+        <li data-etape="1">Installation de pandas et scikit-learn</li>
+        <li data-etape="2">Entraînement de la forêt aléatoire</li>
+      </ol>
+      <div class="bar" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
   <div id="root"></div>
   <noscript>Cette application a besoin de JavaScript.</noscript>
   <script type="module">
@@ -17,6 +47,8 @@
       {
         requirements: ["pandas", "scikit-learn"],
         entrypoint: "app.py",
+        disableProgressToasts: true,
+        disableModuleAutoLoadToasts: true,
         files: {
           "app.py": { url: "./app.py" },
           "Dataset.csv": { url: "./Dataset.csv" },
@@ -29,6 +61,14 @@
       },
       document.getElementById("root"),
     );
+    // Écran d'attente : les étapes avancent au fil du temps, l'écran disparaît dès que l'application s'affiche.
+    const splash = document.getElementById("splash");
+    const etapes = [...splash.querySelectorAll("li")];
+    const avance = (i) => etapes.forEach((li, j) => { li.className = j < i ? "ok" : j === i ? "on" : ""; });
+    const t1 = setTimeout(() => avance(1), 4000), t2 = setTimeout(() => avance(2), 9000);
+    const fin = () => { clearTimeout(t1); clearTimeout(t2); avance(3); splash.classList.add("off"); setTimeout(() => splash.remove(), 500); };
+    new MutationObserver((_, obs) => { if (document.querySelector(".hero")) { obs.disconnect(); fin(); } })
+      .observe(document.getElementById("root"), { childList: true, subtree: true });
   </script>
 </body>
 </html>
